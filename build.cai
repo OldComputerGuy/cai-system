@@ -1,6 +1,20 @@
 
 
 
+goal:
+     hello world example
+	 
+constraints:
+    must run locally
+    no external dependencies	 
+
+output:
+    language: python
+    format: single file
+    must_run: true
+
+
+
 module chat_module
 {
     export function respond(text)
@@ -16,5 +30,5 @@ main()
     print "debug mode"
 
 
-    chat_module.respond("hello")
+    chat_module.respond("hello world")
 }
