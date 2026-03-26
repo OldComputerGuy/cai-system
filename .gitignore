@@ -2,3 +2,6 @@ desktop.ini
 *.lnk
 __pycache__/
 *.pyc
+.venv/
+speech_*.wav
+transcript_*.txt

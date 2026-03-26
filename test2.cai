@@ -1,0 +1,124 @@
+@system "python"
+
+goal:
+    build a local command line app where the user records microphone input and whisper on CUDA transcribes the speech into text that can be saved to disk
+
+constraints:
+    must run locally
+    must use whisper on CUDA for speech to text
+    no network access
+    output text must be saved as a txt file
+    generated application must be a single python file
+
+output:
+    language: python
+    format: single file
+    must_run: true
+
+strict: true
+
+state:
+    transcript_text = ""
+    output_path = ""
+    recording_active = false
+    save_requested = false
+    app_running = true
+
+main()
+{
+    print "Whisper microphone transcription"
+    print "Press Space to start recording"
+    print "Press Space again to stop recording and transcribe"
+    print "Press Esc to save transcript and exit"
+
+    set output_path = generate a safe txt filename in the current directory based on the current date and time
+
+    initialize whisper speech to text engine on CUDA
+
+    if whisper is unavailable
+    {
+        print "Whisper is not installed or failed to load"
+        exit
+    }
+
+    initialize microphone input
+
+    if microphone is unavailable
+    {
+        print "Microphone is not available"
+        exit
+    }
+
+    initialize keyboard listener for Space and Esc
+
+    if keyboard input is unavailable
+    {
+        print "Keyboard control is not available"
+        exit
+    }
+
+    loop while (app_running == true)
+    {
+        wait for keyboard event
+
+        if key is Space and recording_active == false
+        {
+            start microphone capture
+            set recording_active = true
+            print "Recording started"
+        }
+
+        if key is Space and recording_active == true
+        {
+            stop microphone capture
+            set recording_active = false
+            print "Recording stopped"
+
+            transcribe captured audio using whisper on CUDA
+
+            if transcription fails
+            {
+                print "Failed to transcribe audio"
+            }
+            else
+            {
+                append transcribed text to transcript_text with a newline separator if transcript_text is not empty
+                print "Transcript updated"
+                print transcript_text
+            }
+        }
+
+        if key is Esc
+        {
+            if recording_active == true
+            {
+                stop microphone capture
+                set recording_active = false
+            }
+
+            set save_requested = true
+            set app_running = false
+        }
+    }
+
+    if save_requested
+    {
+        save transcript_text to output_path as plain text
+
+        if save fails
+        {
+            print "Failed to save text file"
+            exit
+        }
+
+        print "Saved transcript file:"
+        print output_path
+    }
+}
+
+tests:
+    input: press space, speak hello world, press space, press esc
+    expected_behavior: transcribes the speech, saves a txt file, and prints the saved file path
+
+    input: press esc immediately
+    expected_behavior: saves an empty or blank transcript txt file and exits cleanly
