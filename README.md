@@ -1,14 +1,16 @@
-# CAI System
+# CAI (Coding Agent Interface)
 
-This repository defines a workflow for building real applications from CAI files.
+By Antony Hartley
 
-CAI is a structured intent language. The `.cai` files describe the application. The CAI source is preprocessed into `build.cai`, and then the agent converts that flattened intent into a working application.
+CAI is a meta programming language for building software with AI coding agents. Its mission is to give you the speed and leverage of AI-assisted development while keeping you in control of the application's design, structure, and behaviour.
 
-CAI works best as a design layer between raw prompting and direct coding. You keep more control over behavior, constraints, libraries, hardware requirements, and output format, while still letting the agent handle the heavy lifting of implementation. In practice, that means you get many of the benefits of AI speed without giving up as much control over the final application.
+The central idea is simple: instead of depending on loose vibe coding and repeatedly correcting the agent, you define the application explicitly. In CAI, the `.cai` files describe the goal, constraints, output contract, and runtime flow of the app. Those files are then pre-processed into `build.cai`, and the agent builds the real application from that flattened design.
 
-The main benefit of CAI is control. Instead of vague vibe coding where the AI fills in too much of the product direction on its own, CAI lets you define the application more explicitly while still getting the speed and productivity benefits of AI-assisted development. The result is AI productivity with much tighter control over what gets built.
+CAI sits between raw prompting and direct coding. You still get the productivity benefits of AI, but with much tighter control over behaviour, libraries, hardware requirements, output format, and overall architecture. That makes the process more repeatable, more reviewable, and less dependent on the agent guessing correctly.
 
-The system is strongest when the CAI is concrete. Clear goals, explicit constraints, explicit output contracts, and explicit runtime flow make the build process much more reliable. If the CAI becomes vague, then important decisions drift back to the agent, which weakens the whole point of the system. Used with discipline, CAI can be a very practical way to create apps with AI while staying in charge of what is being built.
+The system works best when the CAI is concrete. Clear goals, explicit constraints, explicit output contracts, and explicit runtime flow make the build process reliable. If the CAI becomes vague, important decisions drift back to the agent, which weakens the whole point of the system. Used with discipline, CAI becomes a practical way to create apps with AI while staying in charge of what is being built.
+
+This repository contains the workflow, examples, tutorials, and supporting documentation for building real applications from CAI files.
 
 ## Core Documents
 
