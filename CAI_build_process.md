@@ -46,16 +46,16 @@ Recommended project structure:
 
 The CAI source must be flattened before the agent builds the application.
 
-Current Windows command:
-
-```bat
-cl /EP /TC /W0 main.cai > build.cai
-```
-
-Current helper script:
+Repo-standard preprocessing command:
 
 ```bat
 cai_build.bat main.cai
+```
+
+Equivalent direct Windows command:
+
+```bat
+cl /EP /TC /W0 main.cai > build.cai
 ```
 
 The preprocessing step must:
@@ -64,6 +64,8 @@ The preprocessing step must:
 - expand `#define` macros
 - resolve `#if` and related conditional blocks
 - produce a single deterministic `build.cai`
+
+For this repo, the agent should use `cai_build.bat` by default unless there is a specific reason not to.
 
 The agent should treat `build.cai` as the source of truth for implementation.
 
@@ -76,9 +78,11 @@ The build process is:
 1. Read `build.cai`
 2. Extract the app goal, modules, state, control flow, constraints, and output contract
 3. Infer the target implementation structure
-4. Create or update the real source files
-5. Run local validation where possible
-6. Report what was built, what was assumed, and what remains open
+4. Determine the output artifact names if the CAI defines them
+5. If output filenames are not defined, choose sensible defaults and report them
+6. Create or update the real source files
+7. Run local validation where possible
+8. Report what was built, what was assumed, and what remains open
 
 ## Build Rules
 
@@ -103,6 +107,7 @@ A successful build should produce:
 
 - the generated or updated application source code
 - any required support files such as configs, assets, or launch scripts
+- the chosen output filenames when the CAI did not specify them
 - a short explanation of what was implemented
 - a list of assumptions if the CAI left decisions open
 - local verification results if tests or smoke checks were run
@@ -114,6 +119,7 @@ The build is complete when:
 - `build.cai` reflects the current CAI source
 - the application structure matches the CAI design
 - core behaviors described in CAI are implemented
+- output filenames are either defined by CAI or explicitly reported by the agent
 - obvious errors have been checked locally where feasible
 - the agent has reported any unresolved ambiguity or follow-up work
 

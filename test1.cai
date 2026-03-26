@@ -1,0 +1,77 @@
+@system "python"
+
+goal:
+    build a local command line app where the user types a phrase and chatterbox generates a spoken audio file that is saved to disk
+
+constraints:
+    must run locally
+    must use chatterbox standard on CUDA for text to speech
+    no network access
+    output audio must be saved as a wav file
+    generated application must be a single python file
+
+output:
+    language: python
+    format: single file
+    must_run: true
+
+strict: true
+
+state:
+    phrase = ""
+    output_path = ""
+    synthesis_complete = false
+
+main()
+{
+    print "Chatterbox text to speech"
+
+    get user input for phrase
+
+    if phrase is empty
+    {
+        print "Phrase cannot be empty"
+        exit
+    }
+
+    set output_path = generate a safe wav filename in the current directory based on the current date and time
+
+    initialize chatterbox text to speech engine
+
+    if chatterbox is unavailable
+    {
+        print "Chatterbox is not installed or failed to load"
+        exit
+    }
+
+    generate speech audio from phrase using chatterbox
+
+    if audio generation fails
+    {
+        print "Failed to generate audio"
+        exit
+    }
+
+    save generated audio to output_path as wav
+
+    if save fails
+    {
+        print "Failed to save audio file"
+        exit
+    }
+
+    set synthesis_complete = true
+
+    if synthesis_complete
+    {
+        print "Saved audio file:"
+        print output_path
+    }
+}
+
+tests:
+    input: "hello world"
+    expected_behavior: creates a wav file and prints the saved file path
+
+    input: ""
+    expected_behavior: prints that the phrase cannot be empty and exits

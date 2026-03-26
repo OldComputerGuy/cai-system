@@ -28,6 +28,8 @@ The review should use:
 
 If `build.cai` does not exist or is stale, the agent should regenerate it before final review.
 
+The final readiness decision should be based on the flattened `build.cai`, because that is the exact input used for implementation.
+
 ## Review Goals
 
 The design review answers these questions:
@@ -58,6 +60,7 @@ Confirm that the CAI identifies:
 - expected outputs
 - user interaction model if any
 - file, network, or device usage if relevant
+- output artifact naming if relevant, such as the intended script or app filename
 
 If inputs and outputs are underspecified, the build will force unnecessary assumptions.
 
