@@ -1,0 +1,20 @@
+
+
+
+module chat_module
+{
+    export function respond(text)
+    {
+        print text
+    }
+}
+
+
+main()
+{
+
+    print "debug mode"
+
+
+    chat_module.respond("hello")
+}

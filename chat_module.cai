@@ -1,0 +1,7 @@
+module chat_module
+{
+    export function respond(text)
+    {
+        print text
+    }
+}

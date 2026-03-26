@@ -1,0 +1,11 @@
+#define DEBUG 1
+#include "chat_module.cai"
+
+main()
+{
+#if DEBUG
+    print "debug mode"
+#endif
+
+    chat_module.respond("hello")
+}
